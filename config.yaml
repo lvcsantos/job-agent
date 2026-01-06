@@ -1,0 +1,29 @@
+companies:
+  - name: Nvidia
+    url: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?q=data&locations=16fc4607fc4310011e929f7115f90000&locations=91336993fab910af6d6ff2800b0cc25c&locations=d2088e737cbb01293f745dc7ce017070&locations=91336993fab910af6d7152b6749cc3de&locations=2b3c46170e30100a3d72f9d5780d7c39
+  
+  - name: Netflix
+    url: https://explore.jobs.netflix.net/careers?query=data&location=New%20York%2C%20NY%2C%20United%20States&pid=790304837666&domain=netflix.com&sort_by=relevance&triggerGoButton=false&triggerGoButton=true
+  
+  - name: Amazon
+    url: https://amazon.jobs/content/en/locations/united-states/new-york-city-area?keyword%5B%5D=data
+  
+  - name: Google
+    url: https://www.google.com/about/careers/applications/jobs/results?location=New%20York%2C%20NY%2C%20USA&q=data#!t=jo&jid=127025001&
+  
+  - name: Meta
+    url: https://www.metacareers.com/newyorkjobsearch/?q=data&offices[0]=New%20York%2C%20NY
+  
+  - name: Apple
+    url: https://jobs.apple.com/en-us/search?location=united-states-USA+new-york-state985&key=data+data%2520scientist
+  
+  - name: Comcast
+    url: https://jobs.comcast.com/search-jobs/data/45483/1
+
+keywords:
+  - Data
+  - Data Analyst
+  - Data Scientist
+  - Product Manager
+  - Program Manager
+  - Solutions Architect

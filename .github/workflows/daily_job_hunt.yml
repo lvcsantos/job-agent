@@ -1,0 +1,60 @@
+name: Daily Job Hunt
+
+on:
+  schedule:
+    # Runs at 9 AM EST daily (1:00 PM UTC)
+    - cron: '0 13 * * *'
+  workflow_dispatch:  # Allows manual trigger from GitHub UI
+
+jobs:
+  scrape-and-notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Install Playwright browsers
+        run: |
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Load jobs database from cache
+        uses: actions/cache@v4
+        with:
+          path: jobs.db
+          key: jobs-database-${{ github.run_id }}
+          restore-keys: |
+            jobs-database-
+
+      - name: Run job scraper
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python main.py
+
+      - name: Save jobs database to cache
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: jobs.db
+          key: jobs-database-${{ github.run_id }}
+
+      - name: Upload jobs.db as artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jobs-database-${{ github.run_number }}
+          path: jobs.db
+          retention-days: 30
